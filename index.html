@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lolarcilla Challenge</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="assets/good-1.png" as="image">
+  <link rel="preload" href="assets/good-2.png" as="image">
+  <link rel="preload" href="assets/good-3.png" as="image">
+  <link rel="preload" href="assets/broken-1.png" as="image">
+  <link rel="preload" href="assets/broken-2.png" as="image">
+  <link rel="preload" href="assets/broken-3.png" as="image">
+</head>
+<body>
+  <div class="game-container">
+    <!-- Pantalla de bienvenida -->
+    <section id="welcome-screen" class="screen active">
+      <div class="screen-content">
+        <div class="logo-mark" aria-hidden="true">
+          <img src="assets/good-2.png" alt="" class="logo-sprite">
+        </div>
+        <h1 class="title">Lolarcilla Challenge</h1>
+        <p class="subtitle">Cerámica artesanal</p>
+        <p class="instructions">
+          Tienes <strong>30 segundos</strong> para reunir <strong>10 piezas buenas</strong>.
+          Haz clic solo en las piezas <strong class="hint-good">intactas</strong>.
+          ¡Evita las que están <strong class="hint-broken">rotas</strong>!
+        </p>
+        <button id="start-btn" class="btn btn-primary">Comenzar</button>
+      </div>
+    </section>
+
+    <!-- Pantalla de juego -->
+    <section id="game-screen" class="screen">
+      <header class="game-header">
+        <div class="stat">
+          <span class="stat-label">Tiempo</span>
+          <span id="timer" class="stat-value">30</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Puntos</span>
+          <span id="score" class="stat-value">0</span>
+          <span class="stat-goal">/ 10</span>
+        </div>
+      </header>
+      <div class="game-legend" aria-hidden="true">
+        <span class="legend-item legend-good">
+          <img src="assets/good-1.png" alt="" class="legend-sprite">
+          Intacta — suma punto
+        </span>
+        <span class="legend-item legend-broken">
+          <img src="assets/broken-2.png" alt="" class="legend-sprite">
+          Rota — resta punto
+        </span>
+      </div>
+      <div id="game-area" class="game-area" aria-label="Área de juego"></div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+    </section>
+
+    <!-- Pantalla final -->
+    <section id="result-screen" class="screen">
+      <div class="screen-content">
+        <div id="result-icon" class="result-icon" aria-hidden="true"></div>
+        <h2 id="result-title" class="result-title"></h2>
+        <p id="result-message" class="result-message"></p>
+        <p id="result-score" class="result-score"></p>
+        <button id="replay-btn" class="btn btn-primary">Volver a jugar</button>
+        <p class="result-footer">Gracias por jugar en nuestro stand</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
